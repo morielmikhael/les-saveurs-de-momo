@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les Saveurs de Momo – Cuisine Ivoirienne Authentique</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --orange: #E8702A;
+    --vert: #2E7D32;
+    --blanc: #FFFFFF;
+    --orange-clair: #FFF3E8;
+    --vert-clair: #E8F5E9;
+    --orange-fonce: #BF4E10;
+    --vert-fonce: #1B5E20;
+    --texte: #1A1A1A;
+  }
+  body { font-family: 'Nunito', sans-serif; background: var(--blanc); color: var(--texte); }
+
+  /* ===== NAV ===== */
+  nav {
+    background: var(--orange);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px; height: 66px;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 3px 14px rgba(232,112,42,0.45);
+  }
+  .logo { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--blanc); letter-spacing: 1px; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.92); text-decoration: none; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; font-weight: 700; transition: color .2s; }
+  .nav-links a:hover { color: #FFE082; }
+  .btn-panier { background: var(--blanc); color: var(--orange); border: none; padding: 9px 22px; border-radius: 24px; font-size: 13px; cursor: pointer; font-weight: 800; font-family: 'Nunito', sans-serif; transition: all .2s; }
+  .btn-panier:hover { background: #FFE082; color: var(--orange-fonce); }
+
+  /* ===== BARRE CONTACT ===== */
+  .contact-bar {
+    background: var(--vert); padding: 12px 40px;
+    display: flex; align-items: center; justify-content: center; gap: 44px; flex-wrap: wrap;
+  }
+  .contact-bar span { color: rgba(255,255,255,0.82); font-size: 14px; }
+  .contact-bar a { color: #FFE082; font-size: 16px; font-weight: 800; text-decoration: none; transition: opacity .2s; }
+  .contact-bar a:hover { opacity: .8; }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(140deg, #BF4E10 0%, var(--orange) 55%, #F4924A 100%);
+    padding: 80px 40px 65px; display: flex; align-items: center;
+    justify-content: space-between; min-height: 420px; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; right: -80px; top: -80px;
+    width: 380px; height: 380px; border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+  }
+  .hero::after {
+    content: ''; position: absolute; right: 100px; bottom: -100px;
+    width: 250px; height: 250px; border-radius: 50%;
+    background: rgba(46,125,50,0.18);
+  }
+  .hero-text { max-width: 560px; z-index: 1; }
+  .hero-tag { font-size: 12px; color: rgba(255,255,255,0.88); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 14px; font-weight: 700; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: 54px; color: var(--blanc); line-height: 1.15; margin-bottom: 18px; }
+  .hero-title span { color: #FFE082; }
+  .hero-sub { color: rgba(255,255,255,0.88); font-size: 16px; line-height: 1.75; margin-bottom: 32px; }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-hero-primary { background: var(--blanc); color: var(--orange); padding: 14px 30px; border-radius: 8px; border: none; font-size: 15px; font-weight: 800; cursor: pointer; font-family: 'Nunito', sans-serif; transition: background .2s; }
+  .btn-hero-primary:hover { background: #FFE082; }
+  .btn-hero-secondary { background: transparent; color: var(--blanc); padding: 14px 26px; border-radius: 8px; border: 2px solid rgba(255,255,255,0.5); font-size: 15px; cursor: pointer; font-family: 'Nunito', sans-serif; font-weight: 700; transition: all .2s; }
+  .btn-hero-secondary:hover { border-color: #FFE082; color: #FFE082; }
+  .hero-badges { display: flex; gap: 36px; margin-top: 40px; }
+  .badge-num { font-family: 'Playfair Display', serif; font-size: 28px; color: #FFE082; }
+  .badge-label { font-size: 11px; color: rgba(255,255,255,0.7); letter-spacing: 1px; text-transform: uppercase; font-weight: 700; }
+
+  /* ===== SECTION HEADER ===== */
+  .section-header { text-align: center; padding: 60px 40px 26px; background: var(--blanc); }
+  .section-header h2 { font-family: 'Playfair Display', serif; font-size: 36px; color: var(--orange-fonce); }
+  .section-header p { color: #666; margin-top: 10px; font-size: 15px; }
+  .divider { width: 60px; height: 3px; background: var(--vert); margin: 14px auto 0; border-radius: 2px; }
+
+  /* ===== CATEGORIES ===== */
+  .categories { display: flex; gap: 10px; justify-content: center; padding: 0 40px 30px; flex-wrap: wrap; background: var(--blanc); }
+  .cat-btn { padding: 9px 20px; border-radius: 30px; border: 2px solid var(--orange); background: var(--blanc); color: var(--orange); font-size: 13px; font-weight: 800; cursor: pointer; font-family: 'Nunito', sans-serif; transition: all .2s; }
+  .cat-btn.active, .cat-btn:hover { background: var(--orange); color: var(--blanc); }
+
+  /* ===== GRILLE PLATS ===== */
+  .plats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 24px; padding: 20px 40px 60px; background: var(--orange-clair); }
+  .plat-card { background: var(--blanc); border-radius: 14px; overflow: hidden; box-shadow: 0 4px 18px rgba(0,0,0,0.09); transition: transform .25s, box-shadow .25s; border: 1px solid #F0E0D0; }
+  .plat-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(232,112,42,0.22); }
+  .plat-img-wrap { position: relative; height: 205px; overflow: hidden; background: var(--orange-clair); }
+  .plat-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; display: block; }
+  .plat-card:hover .plat-img-wrap img { transform: scale(1.07); }
+  .img-fallback { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 66px; background: linear-gradient(135deg, #FFF0E0, #FFD9B0); }
+  .plat-badge-card { position: absolute; top: 12px; right: 12px; background: var(--vert); color: #fff; font-size: 11px; font-weight: 800; padding: 4px 11px; border-radius: 20px; font-family: 'Nunito', sans-serif; }
+  .plat-body { padding: 16px 18px 18px; }
+  .plat-name { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--orange-fonce); margin-bottom: 6px; }
+  .plat-desc { font-size: 13px; color: #777; line-height: 1.65; margin-bottom: 14px; }
+  .plat-footer { display: flex; justify-content: space-between; align-items: center; }
+  .plat-prix { font-size: 19px; font-weight: 800; color: var(--vert-fonce); }
+  .plat-prix span { font-size: 11px; font-weight: 600; color: #999; }
+  .btn-ajouter { background: var(--orange); color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 800; cursor: pointer; font-family: 'Nunito', sans-serif; transition: background .2s; }
+  .btn-ajouter:hover { background: var(--orange-fonce); }
+
+  /* ===== BANNIÈRE PROMO ===== */
+  .banniere { background: var(--vert); padding: 52px 40px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+  .banniere-text h3 { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--blanc); }
+  .banniere-text p { color: rgba(255,255,255,0.78); margin-top: 8px; font-size: 15px; }
+  .banniere-code { background: rgba(255,255,255,0.12); border: 2px dashed rgba(255,255,255,0.4); padding: 16px 28px; border-radius: 10px; text-align: center; }
+  .banniere-code strong { display: block; font-size: 24px; color: #FFE082; letter-spacing: 5px; font-family: 'Nunito', sans-serif; font-weight: 800; }
+  .banniere-code small { color: rgba(255,255,255,0.7); font-size: 12px; }
+  .btn-profiter { background: var(--orange); color: #fff; padding: 14px 30px; border-radius: 8px; border: none; font-size: 15px; font-weight: 800; cursor: pointer; font-family: 'Nunito', sans-serif; transition: background .2s; }
+  .btn-profiter:hover { background: var(--orange-fonce); }
+
+  /* ===== FOOTER ===== */
+  footer { background: var(--vert-fonce); color: rgba(255,255,255,0.65); padding: 52px 40px 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; }
+  footer h4 { color: #FFE082; margin-bottom: 14px; font-size: 16px; font-family: 'Playfair Display', serif; }
+  footer p, footer li { font-size: 14px; line-height: 1.9; }
+  footer ul { list-style: none; }
+  footer a { color: rgba(255,255,255,0.65); text-decoration: none; transition: color .2s; }
+  footer a:hover { color: var(--orange); }
+  .footer-tel { color: #FFE082 !important; font-weight: 800; font-size: 16px !important; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 28px; padding-top: 20px; text-align: center; font-size: 13px; color: rgba(255,255,255,0.38); grid-column: 1/-1; }
+
+  /* ===== TOAST ===== */
+  .toast { position: fixed; bottom: 30px; right: 30px; background: var(--vert); color: #fff; padding: 14px 24px; border-radius: 10px; font-size: 14px; font-weight: 800; font-family: 'Nunito', sans-serif; transform: translateY(110px); opacity: 0; transition: all .3s; z-index: 999; box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    nav { padding: 0 18px; }
+    .nav-links { display: none; }
+    .hero { padding: 50px 20px 45px; }
+    .hero-title { font-size: 36px; }
+    .section-header, .categories { padding-left: 18px; padding-right: 18px; }
+    .plats-grid { padding: 16px 18px 44px; }
+    .banniere { padding: 36px 20px; }
+    footer { padding: 40px 20px 22px; }
+    .contact-bar { gap: 14px; padding: 10px 18px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="logo">🍲 Les Saveurs de Momo</div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#promo">Promos</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="btn-panier" id="btnPanier">🛒 Panier (<span id="compteur">0</span>)</button>
+</nav>
+
+<!-- BARRE DE CONTACT -->
+<div class="contact-bar">
+  <span>📞 Commandez maintenant : <a href="tel:+2250101622928">+225 01 01 62 29 28</a></span>
+  <span>⏰ Lun – Dim &nbsp;|&nbsp; 8h – 22h</span>
+  <span>📍 Abidjan, Côte d'Ivoire</span>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-tag">🇨🇮 Cuisine Ivoirienne Authentique</p>
+    <h1 class="hero-title">La vraie saveur<br>du <span>Pays</span>,<br>chez vous</h1>
+    <p class="hero-sub">Commandez vos plats ivoiriens préférés – attiéké, foutou, alloco, garba et bien plus. Préparés avec amour, livrés chauds directement chez vous.</p>
+    <div class="hero-btns">
+      <button class="btn-hero-primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">🍽️ Commander maintenant</button>
+      <button class="btn-hero-secondary" onclick="window.location.href='tel:+2250101622928'">📞 01 01 62 29 28</button>
+    </div>
+    <div class="hero-badges">
+      <div class="badge">
+        <div class="badge-num">50+</div>
+        <div class="badge-label">Plats</div>
+      </div>
+      <div class="badge">
+        <div class="badge-num">4.9★</div>
+        <div class="badge-label">Note</div>
+      </div>
+      <div class="badge">
+        <div class="badge-num">30min</div>
+        <div class="badge-label">Livraison</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<div id="menu">
+  <div class="section-header">
+    <h2>Notre Menu</h2>
+    <p>Plats traditionnels ivoiriens préparés avec des ingrédients frais du marché</p>
+    <div class="divider"></div>
+  </div>
+
+  <div class="categories">
+    <button class="cat-btn active" onclick="filtrer('tous',this)">🍴 Tous</button>
+    <button class="cat-btn" onclick="filtrer('riz',this)">🍚 Attiéké & Garba</button>
+    <button class="cat-btn" onclick="filtrer('sauce',this)">🥘 Sauces & Ragoûts</button>
+    <button class="cat-btn" onclick="filtrer('grillades',this)">🔥 Grillades</button>
+    <button class="cat-btn" onclick="filtrer('snack',this)">🍌 Alloco & Snacks</button>
+  </div>
+
+  <div class="plats-grid" id="platsGrid"></div>
+</div>
+
+<!-- BANNIÈRE PROMO -->
+<section class="banniere" id="promo">
+  <div class="banniere-text">
+    <h3>🎉 Offre spéciale du jour !</h3>
+    <p>Commandez pour 5 000 FCFA ou plus et obtenez une boisson offerte.</p>
+  </div>
+  <div class="banniere-code">
+    <small>Code promo</small>
+    <strong>MOMO2025</strong>
+    <small>Valable aujourd'hui seulement</small>
+  </div>
+  <button class="btn-profiter" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">En profiter →</button>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div>
+    <h4>Les Saveurs de Momo</h4>
+    <p>La cuisine ivoirienne authentique, livrée directement à votre porte. Fait avec passion depuis Abidjan, Côte d'Ivoire. 🇨🇮</p>
+  </div>
+  <div>
+    <h4>Notre Menu</h4>
+    <ul>
+      <li><a href="#menu">Attiéké &amp; Garba</a></li>
+      <li><a href="#menu">Sauces &amp; Ragoûts</a></li>
+      <li><a href="#menu">Grillades</a></li>
+      <li><a href="#menu">Alloco &amp; Snacks</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Contact</h4>
+    <ul>
+      <li>📍 Abidjan, Côte d'Ivoire</li>
+      <li>📞 <a href="tel:+2250101622928" class="footer-tel">+225 01 01 62 29 28</a></li>
+      <li>📧 contact@saveursmomo.ci</li>
+      <li>⏰ Lun – Dim : 8h – 22h</li>
+    </ul>
+  </div>
+  <div>
+    <h4>Suivez-nous</h4>
+    <ul>
+      <li><a href="#">📘 Facebook</a></li>
+      <li><a href="#">📸 Instagram</a></li>
+      <li><a href="#">💬 WhatsApp</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    © 2025 Les Saveurs de Momo – Tous droits réservés 🇨🇮
+  </div>
+</footer>
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toast">✅ Plat ajouté au panier !</div>
+
+<script>
+  // ===== DONNÉES DES PLATS =====
+  const plats = [
+    {
+      nom: "Attiéké Poisson Braisé",
+      desc: "Attiéké frais avec poisson braisé au charbon, tomates et oignons caramélisés.",
+      prix: 2000, cat: "riz", badge: "Populaire", emoji: "🐟",
+      img: "https://www.afrocuisinemagazine.com/images/uploads/articles/attieke-poisson-braise-2.jpg"
+    },
+    {
+      nom: "Garba Thon",
+      desc: "Attiéké de fête avec thon frit, garni de légumes marinés. Le classique street food ivoirien.",
+      prix: 1500, cat: "riz", badge: null, emoji: "🍽️",
+      img: "https://kelianfood.com/wp-content/uploads/2020/12/garba-recette-ivoirienne.jpg"
+    },
+    {
+      nom: "Foutou Banane Sauce Arachide",
+      desc: "Foutou de banane plantain pilé avec sauce arachide crémeuse et viande.",
+      prix: 2500, cat: "sauce", badge: "Signature", emoji: "🌿",
+      img: "https://cuisine-chez-nous.com/wp-content/uploads/2021/02/foutou-banane-sauce-arachide.jpg"
+    },
+    {
+      nom: "Kedjenou de Poulet",
+      desc: "Poulet mijoté lentement en cocotte avec épices ivoiriennes et légumes frais.",
+      prix: 3000, cat: "sauce", badge: "Spécialité", emoji: "🍲",
+      img: "https://kelianfood.com/wp-content/uploads/2021/03/kedjenou-de-poulet-ivoirien.jpg"
+    },
+    {
+      nom: "Poulet Braisé & Alloco",
+      desc: "Poulet entier mariné aux épices locales, braisé au feu de bois avec bananes frites.",
+      prix: 3500, cat: "grillades", badge: "Best-seller", emoji: "🍗",
+      img: "https://i.pinimg.com/736x/d6/7e/55/d67e554a8af1ba87ddcb6e91e3c34dc3.jpg"
+    },
+    {
+      nom: "Tilapia Braisé",
+      desc: "Tilapia entier braisé avec épices et citron, servi avec alloco doré.",
+      prix: 3200, cat: "grillades", badge: null, emoji: "🐠",
+      img: "https://melaninstories.com/wp-content/uploads/2022/06/attieke-poisson-ivoirien.jpg"
+    },
+    {
+      nom: "Alloco Poisson Frit",
+      desc: "Bananes plantain frites croustillantes avec sardines frites et sauce piment maison.",
+      prix: 1200, cat: "snack", badge: null, emoji: "🍌",
+      img: "https://www.cuisinedeoumy.com/wp-content/uploads/2021/09/alloco-banane-plantain-frites.jpg"
+    },
+    {
+      nom: "Attiéké Poulet Grillé",
+      desc: "Attiéké moelleux accompagné de poulet grillé parfumé aux herbes fraîches.",
+      prix: 2500, cat: "riz", badge: null, emoji: "🍚",
+      img: "https://saveursdeoumy.com/wp-content/uploads/2025/11/attieke-poisson-saveursdeoumy-2.jpg"
+    },
+    {
+      nom: "Sauce Graine & Riz",
+      desc: "Sauce de palme aux légumes mijotée longuement, servie avec du riz blanc parfumé.",
+      prix: 2200, cat: "sauce", badge: null, emoji: "🥥",
+      img: "https://kelianfood.com/wp-content/uploads/2020/12/garba-recette-ivoirienne.jpg"
+    },
+    {
+      nom: "Mafé Bœuf",
+      desc: "Ragoût de bœuf tendre à la pâte d'arachide, servi avec du riz bien cuit.",
+      prix: 2800, cat: "sauce", badge: null, emoji: "🥩",
+      img: "https://saveursdeoumy.com/wp-content/uploads/2025/11/attieke-poisson-saveursdeoumy-2.jpg"
+    },
+    {
+      nom: "Poisson Frit Entier",
+      desc: "Poisson entier frit dans l'huile dorée, croustillant dehors et fondant dedans.",
+      prix: 2800, cat: "grillades", badge: null, emoji: "🐟",
+      img: "https://melaninstories.com/wp-content/uploads/2022/06/attieke-poisson-ivoirien.jpg"
+    },
+    {
+      nom: "Bananes Alloco Nature",
+      desc: "Alloco bien doré et croustillant, parfait en accompagnement ou en snack.",
+      prix: 800, cat: "snack", badge: null, emoji: "🫘",
+      img: "https://www.cuisinedeoumy.com/wp-content/uploads/2021/09/alloco-banane-plantain-frites.jpg"
+    },
+  ];
+
+  let panier = 0;
+
+  // ===== AFFICHER LES PLATS =====
+  function afficherPlats(cat) {
+    const grid = document.getElementById('platsGrid');
+    const liste = cat === 'tous' ? plats : plats.filter(p => p.cat === cat);
+    grid.innerHTML = liste.map(p => `
+      <div class="plat-card">
+        <div class="plat-img-wrap">
+          <img
+            src="${p.img}"
+            alt="${p.nom}"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          >
+          <div class="img-fallback" style="display:none">${p.emoji}</div>
+          ${p.badge ? `<span class="plat-badge-card">${p.badge}</span>` : ''}
+        </div>
+        <div class="plat-body">
+          <div class="plat-name">${p.nom}</div>
+          <div class="plat-desc">${p.desc}</div>
+          <div class="plat-footer">
+            <div class="plat-prix">${p.prix.toLocaleString('fr-FR')} <span>FCFA</span></div>
+            <button class="btn-ajouter" onclick="ajouterPanier('${p.nom}')">+ Ajouter</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ===== FILTRER PAR CATÉGORIE =====
+  function filtrer(cat, btn) {
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    afficherPlats(cat);
+  }
+
+  // ===== AJOUTER AU PANIER =====
+  function ajouterPanier(nom) {
+    panier++;
+    document.getElementById('compteur').textContent = panier;
+    const t = document.getElementById('toast');
+    t.textContent = '✅ ' + nom + ' ajouté !';
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  // ===== BOUTON PANIER =====
+  document.getElementById('btnPanier').addEventListener('click', function() {
+    if (panier === 0) {
+      alert('🛒 Votre panier est vide.\nAjoutez des plats pour commander !');
+    } else {
+      alert('🛒 Vous avez ' + panier + ' plat(s) dans votre panier.\n\n📞 Appelez pour finaliser votre commande :\n+225 01 01 62 29 28\n\nNous sommes disponibles 7j/7 de 8h à 22h.');
+    }
+  });
+
+  // ===== INITIALISATION =====
+  afficherPlats('tous');
+</script>
+</body>
+</html>
